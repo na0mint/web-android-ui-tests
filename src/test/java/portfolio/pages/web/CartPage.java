@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import static org.openqa.selenium.support.ui.ExpectedConditions.stalenessOf;
+
 public final class CartPage extends ShopPage {
     private static final By HEADING = By.cssSelector(".page-title h1");
     private static final By CONTENT = By.cssSelector(".order-summary-content");
@@ -27,8 +29,10 @@ public final class CartPage extends ShopPage {
     }
 
     public void remove(String product) {
-        productRow(product).findElement(REMOVE_ITEM).click();
+        WebElement row = productRow(product);
+        row.findElement(REMOVE_ITEM).click();
         click(UPDATE_CART);
+        wait.until(stalenessOf(row));
     }
 
     public String content() {
