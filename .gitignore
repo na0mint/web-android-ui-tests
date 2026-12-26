@@ -1,0 +1,6 @@
+/target/
+/.local-tools/
+*.apk
+.idea/
+*.iml
+.DS_Store

@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Demo Web Shop" configfailurepolicy="continue">
+    <test name="Demo Web Shop">
+        <classes>
+            <class name="portfolio.tests.web.WebShopTest"/>
+        </classes>
+    </test>
+</suite>

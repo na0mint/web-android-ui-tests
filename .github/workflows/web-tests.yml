@@ -1,0 +1,38 @@
+name: Web UI tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run Selenium tests in Chrome
+        run: |
+          google-chrome --version
+          mvn -B -ntp -Pweb test
+
+      - name: Upload TestNG reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: web-ui-test-results
+          path: |
+            target/surefire-reports/web/
+            target/failure-artifacts/

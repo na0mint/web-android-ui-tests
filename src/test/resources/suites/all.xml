@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Web and Android UI" configfailurepolicy="continue">
+    <test name="Web and Android UI">
+        <classes>
+            <class name="portfolio.tests.web.WebShopTest"/>
+            <class name="portfolio.tests.mobile.WikipediaTest"/>
+        </classes>
+    </test>
+</suite>
